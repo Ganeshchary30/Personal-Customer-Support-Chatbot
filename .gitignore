@@ -1,0 +1,46 @@
+# .gitignore for Persona-Aware Customer Support Agent
+
+# Environment
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# ChromaDB data
+data/chroma_db/
+!data/chroma_db/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Streamlit
+.streamlit/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Sentence Transformers cache
+.cache/

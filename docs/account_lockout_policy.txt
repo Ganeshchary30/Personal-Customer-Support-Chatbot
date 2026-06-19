@@ -1,0 +1,88 @@
+ACCOUNT LOCKOUT POLICY
+======================
+
+Version: 2.1
+Last Updated: January 2025
+Department: Security & Compliance
+
+PURPOSE
+-------
+This document defines the account lockout policy to protect user accounts from unauthorized access through brute-force and credential-stuffing attacks.
+
+POLICY SCOPE
+------------
+This policy applies to:
+- All end-user accounts on the platform
+- Administrative accounts
+- Service accounts with interactive login capabilities
+
+LOCKOUT THRESHOLDS
+------------------
+
+Standard User Accounts:
+  - Maximum failed login attempts before lockout: 5
+  - Lockout duration: 15 minutes (automatic unlock)
+  - Observation window: 10 minutes (failures are counted within this window)
+
+Administrative Accounts:
+  - Maximum failed attempts: 3
+  - Lockout duration: 30 minutes (automatic unlock) or manual unlock by security team
+  - Observation window: 5 minutes
+
+Service Accounts:
+  - Maximum failed attempts: 10
+  - Lockout duration: 60 minutes
+  - Automatic alert sent to account owner and security team on lockout
+
+PROGRESSIVE LOCKOUT ESCALATION
+-------------------------------
+For repeated lockout events within a 24-hour period:
+
+  1st lockout in 24h  → Standard duration (15 or 30 minutes)
+  2nd lockout in 24h  → Duration doubled
+  3rd lockout in 24h  → Duration quadrupled + security team notification
+  4th+ lockout in 24h → Account flagged for manual review; login disabled until cleared
+
+UNLOCKING METHODS
+-----------------
+1. Wait for automatic lockout expiry.
+2. Self-service password reset via verified email address.
+3. Two-factor authentication bypass using backup codes.
+4. Manual unlock by support team after identity verification.
+5. Administrative unlock via dashboard (admins only).
+
+IDENTITY VERIFICATION FOR MANUAL UNLOCK
+-----------------------------------------
+Support agents must verify identity before unlocking accounts:
+  - Government ID or account verification email
+  - Secondary verification: billing address or recent transaction
+  - For administrative accounts: manager approval required
+
+NOTIFICATION REQUIREMENTS
+--------------------------
+The following events trigger immediate notifications:
+  - Account locked after failed attempts → Email to registered address
+  - Third consecutive lockout → Email + SMS (if configured)
+  - Suspected credential stuffing (multiple accounts from same IP) → Security team alert
+
+IP-BASED PROTECTION
+--------------------
+  - IP addresses with >20 failed attempts across multiple accounts in 1 hour are temporarily blocked.
+  - Block duration: 1 hour; escalates to 24 hours after 3 incidents.
+  - Geolocation anomaly detection flags unusual login locations.
+
+GDPR / DATA COMPLIANCE
+------------------------
+  - Lockout events are logged and retained for 90 days.
+  - Users may request lockout event logs as part of data subject access requests.
+  - Logs include: timestamp, IP address (hashed), failure count — never passwords.
+
+EXCEPTIONS
+----------
+  - IP whitelisting available for trusted office networks (enterprise plans only).
+  - Exemptions require security team approval and are reviewed quarterly.
+
+REVIEW
+------
+This policy is reviewed annually or after any significant security incident.
+Policy Owner: Chief Information Security Officer (CISO)
